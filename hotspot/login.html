@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<title>KB Open Source - Login</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="md5.js"></script>
+<script>
+/* Read by the KB Open Source app. Do not remove. */
+window.KB_LOGIN = { chapId: '$(chap-id)', chapChallenge: '$(chap-challenge)', loginUrl: '$(link-login-only)', dst: '$(link-orig-esc)' };
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <div class="logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg>
+    </div>
+    <div>
+      <div class="brand-name" data-kb="brand">KB Open Source</div>
+      <div class="brand-sub" data-kb="tagline">Fast, unlimited internet</div>
+    </div>
+  </header>
+
+  <form class="card" name="login" action="$(link-login-only)" method="post" onsubmit="return kbLogin()">
+    <h1>Already have a voucher?</h1>
+    <p>Type the code printed on your card or sent to you by SMS.</p>
+    $(if error)<div class="alert" role="alert">$(error)</div>$(endif)
+    <label for="code">Voucher code</label>
+    <input class="input" id="code" name="username" type="text" value="$(username)" placeholder="e.g. 1df49z" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+    <input type="hidden" name="password" value="">
+    <input type="hidden" name="dst" value="$(link-orig)">
+    <input type="hidden" name="popup" value="true">
+    <button class="btn btn-dark" type="submit">Connect
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </button>
+  </form>
+
+  <section class="stack">
+    <div class="section-head">
+      <h2>Buy a package</h2>
+      <span class="small">All unlimited data</span>
+    </div>
+    <div class="pkgs" id="packages"></div>
+    <p class="small" id="buy-note"></p>
+    <span id="buy-help"></span>
+  </section>
+
+  <footer class="foot">
+    <span data-kb="support">Need help? Call us</span>
+    <span>&copy; <span data-kb="brand">KB Open Source</span></span>
+  </footer>
+</div>
+
+<!-- Sends the code to the router. With CHAP the password is hashed first. -->
+<form name="sendin" action="$(link-login-only)" method="post" style="display:none">
+  <input type="hidden" name="username">
+  <input type="hidden" name="password">
+  <input type="hidden" name="dst" value="$(link-orig)">
+  <input type="hidden" name="popup" value="true">
+</form>
+
+<script src="portal.js"></script>
+<script>
+function kbLogin() {
+  var C = window.KB_CONFIG || {};
+  var code = document.login.username.value.replace(/\s+/g, '');
+  if (!code) return false;
+  var pass = C.voucherPassword === 'blank' ? '' : code;
+  $(if chap-id)
+  document.sendin.username.value = code;
+  document.sendin.password.value = hexMD5('$(chap-id)' + pass + '$(chap-challenge)');
+  document.sendin.submit();
+  return false;
+  $(else)
+  document.login.username.value = code;
+  document.login.password.value = pass;
+  return true;
+  $(endif)
+}
+document.getElementById('code').focus();
+</script>
+</body>
+</html>

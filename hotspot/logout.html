@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<title>KB Open Source - Logged out</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script>
+/* Read by the KB Open Source app. Do not remove. */
+window.KB_STATUS = { loggedIn: false, username: '$(username)' };
+</script>
+</head>
+<body>
+<div class="wrap">
+  <span class="brand-name" style="font-size:17px" data-kb="brand">KB Open Source</span>
+  <section class="card">
+    <h1>You're logged out</h1>
+    <p>Thanks for using us. Your remaining time stays on your voucher.</p>
+    <div class="grid2">
+      <div class="stat"><span>Voucher</span><span>$(username)</span></div>
+      <div class="stat"><span>Session</span><span>$(uptime)</span></div>
+      <div class="stat"><span>Downloaded</span><span>$(bytes-out-nice)</span></div>
+      <div class="stat"><span>Uploaded</span><span>$(bytes-in-nice)</span></div>
+    </div>
+  </section>
+  <a class="btn btn-dark" href="$(link-login)">Log in again</a>
+  <footer class="foot"><span data-kb="support">Need help? Call us</span></footer>
+</div>
+<script src="portal.js"></script>
+</body>
+</html>

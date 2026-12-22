@@ -1,0 +1,33 @@
+name: Bug report
+description: Something isn't working
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [Captive portal (hotspot), Mobile app, Docs, Other]
+    validations:
+      required: true
+  - type: input
+    id: router
+    attributes:
+      label: Router model and RouterOS version
+      placeholder: e.g. hAP ax2, RouterOS 7.19.6
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and browser / app version
+      placeholder: e.g. Tecno Spark 20, Chrome 131
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Connect to WiFi\n2. Type voucher\n3. ..."

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+$(if refresh-timeout)<meta http-equiv="refresh" content="$(refresh-timeout-secs)">$(endif)
+<title>KB Open Source - Connected</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script>
+/* Read by the KB Open Source app. Do not remove. */
+window.KB_STATUS = { loggedIn: true, username: '$(username)', ip: '$(ip)', uptime: '$(uptime)', timeLeft: '$(session-time-left)', bytesIn: '$(bytes-in-nice)', bytesOut: '$(bytes-out-nice)', logoutUrl: '$(link-logout)' };
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="top">
+    <span class="brand-name" style="font-size:17px" data-kb="brand">KB Open Source</span>
+    <span class="pill"><span class="dot"></span>Online</span>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+    </div>
+    <h1>You're connected</h1>
+    <p>Enjoy browsing. Keep this page to check your time.</p>
+  </section>
+
+  <section class="card">
+    <span class="small" style="font-size:13px">Time remaining</span>
+    <span class="big">$(if session-time-left)$(session-time-left)$(else)No limit$(endif)</span>
+    <span class="small">Connected for $(uptime)</span>
+  </section>
+
+  <section class="grid2">
+    <div class="stat"><span>Voucher</span><span>$(username)</span></div>
+    <div class="stat"><span>Data used</span><span>$(bytes-out-nice) down</span></div>
+    <div class="stat"><span>Uploaded</span><span>$(bytes-in-nice)</span></div>
+    <div class="stat"><span>Your IP</span><span>$(ip)</span></div>
+  </section>
+
+  <div class="stack">
+    <a class="btn btn-dark" href="$(link-orig)">Continue browsing</a>
+    <form action="$(link-logout)" name="logout" method="post" style="margin:0">
+      <input type="hidden" name="erase-cookie" value="true">
+      <button class="btn btn-light" type="submit">Log out</button>
+    </form>
+  </div>
+
+  <footer class="foot">
+    <span data-kb="support">Need help? Call us</span>
+  </footer>
+</div>
+<script src="portal.js"></script>
+</body>
+</html>
